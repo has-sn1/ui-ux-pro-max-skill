@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تشكل الصخور الرسوبية</title>
-<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد لدرس تشكل الصخور الرسوبية: التجوية والتعرية والترسيب والتصخر والسمنتة والتطبق وعلامات النيم والاستدارة والأحافير. ينتقل الطالب بين شرائح الدرس بجانب مشاهد ثلاثية الأبعاد يديرها ويتفاعل معها، ثم يحل اختباراً من خمسة أسئلة يبني فيه صخراً طبقة بعد طبقة. ألوان رملية وطينية دافئة. Interactive 3D lesson slides and quiz about sedimentary rock formation.">
+<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد بحجم شاشة اللابتوب والكمبيوتر لدرس تشكل الصخور الرسوبية: التجوية والتعرية والترسيب والتصخر والسمنتة والتطبق وعلامات النيم والاستدارة والأحافير. يتنقل الطالب بين أقسام الدرس بجانب مشاهد ثلاثية الأبعاد كبيرة يديرها ويتفاعل معها، وله صفحة اختبار مستقلة من خمسة أسئلة يبني فيها صخراً طبقة بعد طبقة. ألوان رملية وطينية دافئة. Interactive 3D lesson presentation with a separate quiz page about sedimentary rock formation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23B5532F'/%3E%3Crect x='2' y='14' width='44' height='8' fill='%23E3C48E'/%3E%3Crect x='2' y='26' width='44' height='6' fill='%23F1E2C4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,10 @@
     <span><b>طبقات</b><small>تشكل الصخور الرسوبية</small></span>
   </a>
   <nav class="toc" id="toc" aria-label="أقسام الدرس"></nav>
+  <div class="acts">
+    <button type="button" class="btn" id="fs" hidden aria-pressed="false" aria-label="ملء الشاشة"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>ملء الشاشة</span></button>
+    <button type="button" class="btn p" id="toquiz" data-go="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17"/></svg>الاختبار</button>
+  </div>
 </header>
 
 <main class="main">
@@ -103,11 +107,11 @@
 
   <div class="deck" id="deck">
 
-    <section class="slide" data-name="cover" data-scene="block" data-view="cover" data-page="29" data-short="البداية" data-hint="اسحب لتدوير الصخر، وقرّب بعجلة الفأرة أو بإصبعين">
+    <section class="slide" data-name="cover" data-scene="block" data-view="cover" data-short="البداية" data-hint="اسحب لتدوير الصخر، وقرّب بعجلة الفأرة أو بإصبعين">
       <div class="in">
         <p class="lead">الدرس 3-4</p>
         <h1>تشكّل الصخور الرسوبية</h1>
-        <p>عرض تفاعلي ثلاثي الأبعاد للصفحات 29 إلى 32، وفي آخره اختبار من 5 أسئلة.</p>
+        <p>عرض تفاعلي ثلاثي الأبعاد للدرس، ومعه صفحة اختبار مستقلة من 5 أسئلة.</p>
         <h3>أهداف الدرس</h3>
         <ol class="goals">
           <li><span><b>تتبع</b> تشكّل الصخور الرسوبية.</span></li>
@@ -121,7 +125,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="weathering" data-scene="weathering" data-page="29" data-short="التجوية" data-hint="اختر نوع التجوية أسفل المشهد">
+    <section class="slide" data-name="weathering" data-scene="weathering" data-short="التجوية" data-hint="اختر نوع التجوية أسفل المشهد">
       <div class="in">
         <h2>التجوية والتعرية</h2>
         <ul class="pts">
@@ -140,7 +144,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="erosion" data-scene="erosion" data-page="29" data-short="التعرية" data-hint="اختر عاملاً لتقترب منه">
+    <section class="slide" data-name="erosion" data-scene="erosion" data-short="التعرية" data-hint="اختر عاملاً لتقترب منه">
       <div class="in">
         <h2>التعرية</h2>
         <p class="def"><mark>التعرية</mark>: هي عملية إزالة الرسوبيات ونقلها.</p>
@@ -156,7 +160,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="deposition" data-scene="deposition" data-page="30" data-short="الترسيب" data-hint="قلّل السرعة وشاهد الترسيب">
+    <section class="slide" data-name="deposition" data-scene="deposition" data-short="الترسيب" data-hint="قلّل السرعة وشاهد الترسيب">
       <div class="in">
         <h2>الترسيب</h2>
         <ul class="pts">
@@ -174,7 +178,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="lithification" data-scene="lithify" data-page="30" data-short="التصخر" data-hint="أضف رسوبيات فوق الطبقات">
+    <section class="slide" data-name="lithification" data-scene="lithify" data-short="التصخر" data-hint="أضف رسوبيات فوق الطبقات">
       <div class="in">
         <h2>التصخر</h2>
         <p>عندما تستقر الرسوبيات في المناطق المنخفضة وتتراكم فوق بعضها البعض يزداد الضغط على الطبقات السفلى، فتزداد درجة حرارتها، مما يؤدي إلى تصخر الرسوبيات.</p>
@@ -189,7 +193,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="cementation" data-scene="cement" data-page="30" data-short="السمنتة" data-hint="ابدأ السمنتة ثم هزّ الحبيبات">
+    <section class="slide" data-name="cementation" data-scene="cement" data-short="السمنتة" data-hint="ابدأ السمنتة ثم هزّ الحبيبات">
       <div class="in">
         <h2>السمنتة</h2>
         <ul class="pts">
@@ -201,7 +205,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="bedding" data-scene="bedding" data-page="31" data-short="التطبق" data-hint="اضغط على أي طبقة لتمييزها">
+    <section class="slide" data-name="bedding" data-scene="bedding" data-short="التطبق" data-hint="اضغط على أي طبقة لتمييزها">
       <div class="in">
         <h2>معالم الصخور الرسوبية</h2>
         <p class="lead">تحتوي الصخور الرسوبية على معالم وخصائص تفسر نشأتها وتاريخ المنطقة التي تشكلت فيها.</p>
@@ -214,7 +218,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="btypes" data-scene="btypes" data-page="31" data-short="نوعا التطبق" data-hint="اختر نوع التطبق">
+    <section class="slide" data-name="btypes" data-scene="btypes" data-short="نوعا التطبق" data-hint="اختر نوع التطبق">
       <div class="in">
         <h2>نوعا التطبق</h2>
         <p>هناك نوعان مختلفان من التطبق، يعتمد كل منهما على طريقة النقل.</p>
@@ -225,7 +229,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="ripples" data-scene="ripples" data-page="31" data-short="علامات النيم" data-hint="قارن بين نوعي علامات النيم">
+    <section class="slide" data-name="ripples" data-scene="ripples" data-short="علامات النيم" data-hint="قارن بين نوعي علامات النيم">
       <div class="in">
         <h2>علامات النيم</h2>
         <p class="def">تتشكل عندما تترسب الرسوبيات في تموجات صغيرة بفعل الرياح أو الأمواج أو التيارات النهرية.</p>
@@ -238,7 +242,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="rounding" data-scene="rounding" data-page="32" data-short="الاستدارة" data-hint="حرّك مؤشر مسافة النقل">
+    <section class="slide" data-name="rounding" data-scene="rounding" data-short="الاستدارة" data-hint="حرّك مؤشر مسافة النقل">
       <div class="in">
         <h2>الفرز والاستدارة</h2>
         <p>عند دراسة حواف حبيبات الرمل مثلاً نجد أن بعضها مدبب الحواف والبعض الآخر مستدير.</p>
@@ -255,7 +259,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="fossils" data-scene="fossil" data-page="32" data-short="الأحافير" data-hint="امسح على الصخر لتكشف الأحفورة">
+    <section class="slide" data-name="fossils" data-scene="fossil" data-short="الأحافير" data-hint="امسح على الصخر لتكشف الأحفورة">
       <div class="in">
         <h2>أدلة من الماضي (الأحافير)</h2>
         <ul class="pts"><li>تتميز الصخور الرسوبية بوجود الأحافير أحياناً ضمن طبقاتها.</li></ul>
@@ -269,7 +273,7 @@
       </div>
     </section>
 
-    <section class="slide" data-name="map" data-scene="block" data-view="map" data-page="29–32" data-short="خريطة الدرس" data-hint="معالم الصخور الرسوبية على صخر واحد">
+    <section class="slide" data-name="map" data-scene="block" data-view="map" data-short="خريطة الدرس" data-hint="معالم الصخور الرسوبية على صخر واحد">
       <div class="in">
         <h2>خريطة الدرس</h2>
         <ol class="flow">
@@ -289,88 +293,94 @@
       </div>
     </section>
 
-    <section class="slide" data-name="quiz" data-scene="quiz" data-page="29–32" data-short="الاختبار" data-hint="كل إجابة صحيحة تضيف طبقة إلى صخرك">
-      <div class="in" id="qz">
-        <h2>اختبر نفسك</h2>
-        <div class="qmeta"><span id="qn">السؤال 1 من 5</span><span id="qs">الطبقات: 0</span></div>
-        <div class="qbar"><i id="qb"></i></div>
+  </div>
 
-        <div class="qq" data-c="2">
-          <p class="qt">«تتكسر الصخور إلى قطع وحبيبات أصغر، دون أن تتغير كيميائياً». هذا وصف لـ:</p>
-          <div class="opts">
-            <button type="button" class="opt"><i>أ</i><span>التجوية الكيميائية</span></button>
-            <button type="button" class="opt"><i>ب</i><span>التعرية</span></button>
-            <button type="button" class="opt"><i>ج</i><span>التجوية الفيزيائية</span></button>
-            <button type="button" class="opt"><i>د</i><span>التصخر</span></button>
-          </div>
-          <div class="fbt" hidden><b></b><span>التجوية الفيزيائية: تتكسر الصخور إلى قطع وحبيبات أصغر دون أن تتغير كيميائياً، أما التجوية الكيميائية فتذوب أو تتغير فيها معادن الصخر الأقل استقراراً كيميائياً. (صفحة 29)</span></div>
+  <section class="quizpage" id="quizpage" hidden aria-label="اختبار الدرس">
+    <div class="in" id="qz">
+      <div class="qtop">
+        <p class="lead">اختبار الدرس</p>
+        <button type="button" class="btn" data-go="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>العودة إلى الدرس</button>
+      </div>
+      <h2>اختبر نفسك</h2>
+      <p class="sub">5 أسئلة من درس تشكّل الصخور الرسوبية. كل إجابة صحيحة تضيف طبقة إلى صخرك في المشهد.</p>
+      <div class="qmeta"><span id="qn">السؤال 1 من 5</span><span id="qs">الطبقات: 0</span></div>
+      <div class="qbar"><i id="qb"></i></div>
+
+      <div class="qq" data-c="2">
+        <p class="qt">«تتكسر الصخور إلى قطع وحبيبات أصغر، دون أن تتغير كيميائياً». هذا وصف لـ:</p>
+        <div class="opts">
+          <button type="button" class="opt"><i>أ</i><span>التجوية الكيميائية</span></button>
+          <button type="button" class="opt"><i>ب</i><span>التعرية</span></button>
+          <button type="button" class="opt"><i>ج</i><span>التجوية الفيزيائية</span></button>
+          <button type="button" class="opt"><i>د</i><span>التصخر</span></button>
         </div>
+        <div class="fbt" hidden><b></b><span>التجوية الفيزيائية: تتكسر الصخور إلى قطع وحبيبات أصغر دون أن تتغير كيميائياً، أما التجوية الكيميائية فتذوب أو تتغير فيها معادن الصخر الأقل استقراراً كيميائياً.</span></div>
+      </div>
 
-        <div class="qq" data-c="1" hidden>
-          <p class="qt">أي عوامل النقل لا يحرك إلا الحبيبات الصغيرة، لذلك نرى الكثبان الرملية مكونة من فتات ناعم؟</p>
-          <div class="opts">
-            <button type="button" class="opt"><i>أ</i><span>المياه الجارية</span></button>
-            <button type="button" class="opt"><i>ب</i><span>الرياح</span></button>
-            <button type="button" class="opt"><i>ج</i><span>الثلاجات</span></button>
-            <button type="button" class="opt"><i>د</i><span>الجاذبية</span></button>
-          </div>
-          <div class="fbt" hidden><b></b><span>الرياح لا تحرك إلا الحبيبات الصغيرة، أما الثلاجات فتحمل جميع المواد على اختلاف حجومها بالقدر نفسه. (صفحة 30)</span></div>
+      <div class="qq" data-c="1" hidden>
+        <p class="qt">أي عوامل النقل لا يحرك إلا الحبيبات الصغيرة، لذلك نرى الكثبان الرملية مكونة من فتات ناعم؟</p>
+        <div class="opts">
+          <button type="button" class="opt"><i>أ</i><span>المياه الجارية</span></button>
+          <button type="button" class="opt"><i>ب</i><span>الرياح</span></button>
+          <button type="button" class="opt"><i>ج</i><span>الثلاجات</span></button>
+          <button type="button" class="opt"><i>د</i><span>الجاذبية</span></button>
         </div>
+        <div class="fbt" hidden><b></b><span>الرياح لا تحرك إلا الحبيبات الصغيرة، أما الثلاجات فتحمل جميع المواد على اختلاف حجومها بالقدر نفسه.</span></div>
+      </div>
 
-        <div class="qq" data-c="3" hidden>
-          <p class="qt">عملية يتم فيها ترسب معادن جديدة كانت مذابة ضمن المياه الجوفية بين الحبيبات الرسوبية:</p>
-          <div class="opts">
-            <button type="button" class="opt"><i>أ</i><span>التراص</span></button>
-            <button type="button" class="opt"><i>ب</i><span>الترسيب</span></button>
-            <button type="button" class="opt"><i>ج</i><span>التجوية الكيميائية</span></button>
-            <button type="button" class="opt"><i>د</i><span>السمنتة</span></button>
-          </div>
-          <div class="fbt" hidden><b></b><span>السمنتة: ترسب هذه المعادن يؤدي إلى التحام حبيبات الرسوبيات معاً مشكلةً صخراً صلباً. (صفحة 30)</span></div>
+      <div class="qq" data-c="3" hidden>
+        <p class="qt">عملية يتم فيها ترسب معادن جديدة كانت مذابة ضمن المياه الجوفية بين الحبيبات الرسوبية:</p>
+        <div class="opts">
+          <button type="button" class="opt"><i>أ</i><span>التراص</span></button>
+          <button type="button" class="opt"><i>ب</i><span>الترسيب</span></button>
+          <button type="button" class="opt"><i>ج</i><span>التجوية الكيميائية</span></button>
+          <button type="button" class="opt"><i>د</i><span>السمنتة</span></button>
         </div>
+        <div class="fbt" hidden><b></b><span>السمنتة: ترسب هذه المعادن يؤدي إلى التحام حبيبات الرسوبيات معاً مشكلةً صخراً صلباً.</span></div>
+      </div>
 
-        <div class="qq" data-c="0" hidden>
-          <p class="qt">في التطبق المتدرج، كلما اتجهنا إلى الأسفل:</p>
-          <div class="opts">
-            <button type="button" class="opt"><i>أ</i><span>زاد حجم الحبيبات</span></button>
-            <button type="button" class="opt"><i>ب</i><span>قلّ حجم الحبيبات</span></button>
-            <button type="button" class="opt"><i>ج</i><span>مالت الطبقات نسبة إلى بعضها البعض</span></button>
-            <button type="button" class="opt"><i>د</i><span>تشكلت تموجات صغيرة</span></button>
-          </div>
-          <div class="fbt" hidden><b></b><span>في التطبق المتدرج تترسب الحبيبات متدرجة في الحجم والوزن، فكلما اتجهنا إلى الأسفل زاد حجم الحبيبات. أما الطبقات المائلة فهي التطبق المتقاطع. (صفحة 31)</span></div>
+      <div class="qq" data-c="0" hidden>
+        <p class="qt">في التطبق المتدرج، كلما اتجهنا إلى الأسفل:</p>
+        <div class="opts">
+          <button type="button" class="opt"><i>أ</i><span>زاد حجم الحبيبات</span></button>
+          <button type="button" class="opt"><i>ب</i><span>قلّ حجم الحبيبات</span></button>
+          <button type="button" class="opt"><i>ج</i><span>مالت الطبقات نسبة إلى بعضها البعض</span></button>
+          <button type="button" class="opt"><i>د</i><span>تشكلت تموجات صغيرة</span></button>
         </div>
+        <div class="fbt" hidden><b></b><span>في التطبق المتدرج تترسب الحبيبات متدرجة في الحجم والوزن، فكلما اتجهنا إلى الأسفل زاد حجم الحبيبات. أما الطبقات المائلة فهي التطبق المتقاطع.</span></div>
+      </div>
 
-        <div class="qq" data-c="1" hidden>
-          <p class="qt">تتأثر درجة استدارة الحبيبات بعاملين هما:</p>
-          <div class="opts">
-            <button type="button" class="opt"><i>أ</i><span>الضغط ودرجة الحرارة</span></button>
-            <button type="button" class="opt"><i>ب</i><span>مسافة نقل الرسوبيات وقساوة معادن الصخر</span></button>
-            <button type="button" class="opt"><i>ج</i><span>المياه الجوفية والمواد اللاحمة</span></button>
-            <button type="button" class="opt"><i>د</i><span>الرياح والأمواج</span></button>
-          </div>
-          <div class="fbt" hidden><b></b><span>تتأثر درجة الاستدارة بعاملين: مسافة نقل الرسوبيات، وقساوة معادن الصخر. (صفحة 32)</span></div>
+      <div class="qq" data-c="1" hidden>
+        <p class="qt">تتأثر درجة استدارة الحبيبات بعاملين هما:</p>
+        <div class="opts">
+          <button type="button" class="opt"><i>أ</i><span>الضغط ودرجة الحرارة</span></button>
+          <button type="button" class="opt"><i>ب</i><span>مسافة نقل الرسوبيات وقساوة معادن الصخر</span></button>
+          <button type="button" class="opt"><i>ج</i><span>المياه الجوفية والمواد اللاحمة</span></button>
+          <button type="button" class="opt"><i>د</i><span>الرياح والأمواج</span></button>
         </div>
+        <div class="fbt" hidden><b></b><span>تتأثر درجة الاستدارة بعاملين: مسافة نقل الرسوبيات، وقساوة معادن الصخر.</span></div>
+      </div>
 
-        <div class="qnav"><button type="button" class="btn p" id="qnext" hidden>السؤال التالي</button></div>
+      <div class="qnav"><button type="button" class="btn p" id="qnext" hidden>السؤال التالي</button></div>
 
-        <div class="res" id="res" hidden>
-          <p class="lead">نتيجتك</p>
-          <p class="score"><span id="sc">0</span> من 5</p>
-          <p id="msg"></p>
-          <ul class="review" id="rev"></ul>
-          <div class="qnav">
-            <button type="button" class="btn p" id="qre">أعد الاختبار</button>
-            <button type="button" class="btn" data-go="map">راجع خريطة الدرس</button>
-          </div>
+      <div class="res" id="res" hidden>
+        <p class="lead">نتيجتك</p>
+        <p class="score"><span id="sc">0</span> من 5</p>
+        <p id="msg"></p>
+        <ul class="review" id="rev"></ul>
+        <div class="qnav">
+          <button type="button" class="btn p" id="qre">أعد الاختبار</button>
+          <button type="button" class="btn" data-go="map">راجع خريطة الدرس</button>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
-<footer class="bar">
+<footer class="bar" id="bar">
   <button type="button" class="btn" id="prev" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg><span>السابق</span></button>
-  <div class="prog"><span id="pg">صفحة 29</span><div class="track"><i id="pf"></i></div><span id="ct">1 / 13</span></div>
-  <button type="button" class="btn" id="next" aria-label="الشريحة التالية"><span>التالي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6 9 12l6 6"/></svg></button>
+  <div class="prog"><div class="track"><i id="pf"></i></div></div>
+  <button type="button" class="btn" id="next" aria-label="الشريحة التالية"><span id="nextl">التالي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6 9 12l6 6"/></svg></button>
 </footer>
 </div>
 

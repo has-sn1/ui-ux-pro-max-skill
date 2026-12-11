@@ -1,29 +1,32 @@
-/* Slides, navigation, stage controls and the quiz. */
+/* Lesson slides, the separate quiz page, navigation and stage controls. */
 (() => {
   const S = window.S || {};
   const $ = (id) => document.getElementById(id);
-  const deck = $('deck'), slides = [...deck.querySelectorAll('.slide')], toc = $('toc');
-  const hint = $('hint'), pg = $('pg'), ct = $('ct'), pf = $('pf'), prev = $('prev'), next = $('next');
+  const app = $('app'), deck = $('deck'), slides = [...deck.querySelectorAll('.slide')], toc = $('toc');
+  const quizPage = $('quizpage'), bar = $('bar'), toQuiz = $('toquiz');
+  const hint = $('hint'), pf = $('pf'), prev = $('prev'), next = $('next'), nextL = $('nextl');
   const ctls = [...document.querySelectorAll('.ctl')];
   toc.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.short}</button>`).join('');
   const idxOf = (n) => slides.findIndex((s) => s.dataset.name === n);
+  const last = slides.length - 1;
+  const setHash = (h) => { try { history.replaceState(null, '', '#' + h); } catch (e) { /* sandboxed */ } };
 
-  let cur = -1, lock = -1, lockT = 0;
+  let mode = 'lesson', cur = -1, seen = 0, lock = -1, lockT = 0;
   const setActive = (i) => {
-    if (i === cur || i < 0) return;
-    cur = i;
-    const s = slides[i], page = s.dataset.page;
-    pg.textContent = (page.includes('–') ? 'الصفحات ' : 'صفحة ') + page;
-    ct.textContent = `${i + 1} / ${slides.length}`;
+    if (mode !== 'lesson' || i < 0 || i === cur) return;
+    cur = seen = i;
+    const s = slides[i];
     pf.style.width = ((i + 1) / slides.length * 100) + '%';
-    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    prev.disabled = i === 0;
+    nextL.textContent = i === last ? 'الاختبار' : 'التالي';
+    next.setAttribute('aria-label', i === last ? 'اذهب إلى الاختبار' : 'الشريحة التالية');
     [...toc.children].forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
     const tb = toc.children[i];
     if (tb && toc.offsetParent) toc.scrollTo({ left: tb.offsetLeft - toc.clientWidth / 2 + tb.clientWidth / 2, behavior: S.reduce ? 'auto' : 'smooth' });
     ctls.forEach((c) => c.classList.toggle('on', c.dataset.for === s.dataset.name));
     hint.textContent = s.dataset.hint || ''; hint.hidden = !s.dataset.hint;
     if (S.go) S.go(s.dataset.scene, s.dataset.view);
-    try { history.replaceState(null, '', '#' + s.dataset.name); } catch (e) { /* sandboxed */ }
+    setHash(s.dataset.name);
   };
   const slideObs = new IntersectionObserver((es) => {
     for (const e of es) {
@@ -35,24 +38,65 @@
   }, { root: deck, threshold: [0.6] });
   slides.forEach((s) => slideObs.observe(s));
   const goTo = (i, smooth = true) => {
-    i = Math.max(0, Math.min(slides.length - 1, i));
+    i = Math.max(0, Math.min(last, i));
     lock = i; clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; }, 1400);
     slides[i].scrollIntoView({ behavior: smooth && !S.reduce ? 'smooth' : 'auto', block: 'nearest', inline: 'start' });
     slides[i].scrollTop = 0;
     setActive(i);
   };
+
+  /* the lesson and the quiz are two separate pages */
+  const openQuiz = () => {
+    if (mode === 'quiz') return;
+    mode = 'quiz'; app.dataset.mode = 'quiz';
+    deck.hidden = true; bar.hidden = true; quizPage.hidden = false; quizPage.scrollTop = 0;
+    [...toc.children].forEach((b) => b.setAttribute('aria-current', 'false'));
+    toQuiz.setAttribute('aria-current', 'page');
+    ctls.forEach((c) => c.classList.remove('on'));
+    hint.textContent = 'كل إجابة صحيحة تضيف طبقة إلى صخرك'; hint.hidden = false;
+    if (S.go) S.go('quiz');
+    setHash('quiz');
+  };
+  const openLesson = (i, smooth = true) => {
+    if (mode !== 'lesson') {
+      mode = 'lesson'; app.dataset.mode = 'lesson';
+      quizPage.hidden = true; deck.hidden = false; bar.hidden = false;
+      toQuiz.removeAttribute('aria-current');
+      cur = -1; smooth = false;
+    }
+    goTo(i, smooth);
+  };
+
   prev.addEventListener('click', () => goTo(cur - 1));
-  next.addEventListener('click', () => goTo(cur + 1));
+  next.addEventListener('click', () => { if (cur >= last) openQuiz(); else goTo(cur + 1); });
   document.addEventListener('keydown', (e) => {
-    if (e.target.closest && e.target.closest('input,textarea,select')) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur + 1); }
+    if (mode !== 'lesson' || (e.target.closest && e.target.closest('input,textarea,select'))) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (cur < last) goTo(cur + 1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur - 1); }
   });
+
+  /* full screen, where the browser allows it */
+  const fs = $('fs'), root = document.documentElement;
+  if (fs && document.fullscreenEnabled && root.requestFullscreen) {
+    fs.hidden = false;
+    fs.addEventListener('click', () => {
+      try {
+        const p = document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+        if (p && p.catch) p.catch(() => { fs.hidden = true; });
+      } catch (err) { fs.hidden = true; }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const on = !!document.fullscreenElement;
+      fs.setAttribute('aria-pressed', String(on));
+      fs.setAttribute('aria-label', on ? 'الخروج من ملء الشاشة' : 'ملء الشاشة');
+      fs.querySelector('span').textContent = on ? 'الخروج من ملء الشاشة' : 'ملء الشاشة';
+    });
+  }
 
   /* toggle groups: keep every control for the same action in step */
   const pressables = () => {
     const s = slides[cur];
-    if (!s) return [];
+    if (!s || mode !== 'lesson') return [];
     return [...s.querySelectorAll('[data-act][aria-pressed]'), ...document.querySelectorAll(`.ctl[data-for="${s.dataset.name}"] [data-act][aria-pressed]`)];
   };
   const press = (act) => {
@@ -65,9 +109,15 @@
 
   document.addEventListener('click', (e) => {
     const g = e.target.closest('[data-go]');
-    if (g) { e.preventDefault(); const i = idxOf(g.dataset.go); if (i >= 0) goTo(i); return; }
+    if (g) {
+      e.preventDefault();
+      const n = g.dataset.go;
+      if (n === 'quiz') openQuiz();
+      else openLesson(n === 'lesson' ? seen : Math.max(0, idxOf(n)));
+      return;
+    }
     const t = e.target.closest('#toc button');
-    if (t) { goTo(+t.dataset.i); return; }
+    if (t) { openLesson(+t.dataset.i); return; }
     const a = e.target.closest('[data-act]');
     if (a) { if (S.act) S.act(a.dataset.act, a); press(a.dataset.act); return; }
     const u = e.target.closest('[data-ui]');
@@ -117,7 +167,7 @@
     qnext.hidden = true; res.hidden = false;
     qn.textContent = 'انتهى الاختبار'; qb.style.width = '100%';
     sc.textContent = String(score);
-    msg.textContent = score === qs.length ? 'ممتاز! أجبت عن جميع الأسئلة إجابة صحيحة.' : score >= 3 ? 'أحسنت. راجع ما فاتك في القائمة التالية.' : 'راجع شرائح الدرس ثم أعد المحاولة.';
+    msg.textContent = score === qs.length ? 'ممتاز! أجبت عن جميع الأسئلة إجابة صحيحة.' : score >= 3 ? 'أحسنت. راجع ما فاتك في القائمة التالية.' : 'راجع الدرس ثم أعد المحاولة.';
     rev.textContent = '';
     qs.forEach((q, i) => {
       const c = +q.dataset.c, ok = answers[i] === c;
@@ -140,33 +190,41 @@
     qsc.textContent = 'الطبقات: 0';
     if (S.quiz) S.quiz.reset();
     showQ(0);
+    quizPage.scrollTop = 0;
   });
   showQ(0);
 
   /* ---------- start, and keep place across live reloads ---------- */
   const hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(() => ({ slide: slides[cur] ? slides[cur].dataset.name : 'cover', answers: answers.slice(), qi }));
+  if (hot && hot.snapshot) hot.snapshot(() => ({ slide: slides[seen] ? slides[seen].dataset.name : 'cover', mode, answers: answers.slice(), qi }));
+  const route = () => {
+    const h = location.hash.slice(1);
+    if (h === 'quiz') { openQuiz(); return; }
+    const i = idxOf(h);
+    if (i >= 0 && (mode !== 'lesson' || i !== cur)) openLesson(i);
+  };
   const start = (data) => {
     data = data || {};
-    const h = location.hash.slice(1);
-    let i = idxOf(h);
-    if (i < 0 && data.slide) i = idxOf(data.slide);
-    goTo(Math.max(0, i), false);
     if (Array.isArray(data.answers) && data.answers.length) {
-      const tryRestore = () => {
-        data.answers.forEach((j, k) => { if (typeof j === 'number') choose(k, j, true); });
-        qi = Math.min(qs.length - 1, data.qi || 0);
-        if (answers.length === qs.length && qs.every((q) => q.dataset.done) && data.qi === qs.length - 1) showQ(qi); else showQ(qi);
-      };
-      tryRestore();
+      if (S.prebuild) S.prebuild(['quiz']);
+      data.answers.forEach((j, k) => { if (typeof j === 'number' && qs[k]) choose(k, j, true); });
+      qi = Math.max(0, Math.min(qs.length - 1, data.qi || 0));
+      showQ(qi);
+    }
+    const h = location.hash.slice(1);
+    if (h === 'quiz' || (!h && data.mode === 'quiz')) openQuiz();
+    else {
+      let i = idxOf(h);
+      if (i < 0 && data.slide) i = idxOf(data.slide);
+      goTo(Math.max(0, i), false);
     }
     if (S.prebuild) {
-      const order = [...new Set(slides.map((s) => s.dataset.scene))];
+      const order = [...new Set(slides.map((s) => s.dataset.scene)), 'quiz'];
       let k = 0;
       const step = () => { if (k < order.length) { S.prebuild([order[k++]]); setTimeout(step, 260); } };
       setTimeout(step, 1600);
     }
   };
-  window.addEventListener('hashchange', () => { const i = idxOf(location.hash.slice(1)); if (i >= 0 && i !== cur) goTo(i); });
+  window.addEventListener('hashchange', route);
   if (hot && hot.ready) hot.ready(start); else start(hot && hot.data ? hot.data : {});
 })();

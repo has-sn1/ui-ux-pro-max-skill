@@ -229,10 +229,10 @@
     const r = stage.getBoundingClientRect();
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     const c = stage.querySelector('.ctl.on');
-    pad = c ? Math.min(H * 0.4, c.offsetHeight * 0.85) : 0;
+    pad = c ? Math.min(H * 0.35, c.offsetHeight * 0.85) : 0;
     renderer.setSize(W, H, false);
-    cam.aspect = W / (H + pad);
-    if (pad > 0) cam.setViewOffset(W, H + pad, 0, pad, W, H); else cam.clearViewOffset();
+    cam.aspect = W / (H - pad);
+    if (pad > 0) cam.setViewOffset(W, H - pad, 0, 0, W, H); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
   };
   S.resize = resize;
