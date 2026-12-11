@@ -3,44 +3,66 @@
   const S = window.S;
   if (!S || !S.ok) return;
 
-  /* fossil fish skeleton, head to the left; used on the block and the fossil slab */
+  /* fossil fish skeleton, head to the left, pressed into the stone (embossed bones) */
   S.drawFish = (g, cx, cy, L, col, lw) => {
     const h = L * 0.27;
     g.save(); g.translate(cx, cy);
-    g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.lineWidth = lw;
-    g.beginPath(); g.moveTo(-L * 0.5, 0);
-    g.bezierCurveTo(-L * 0.42, -h * 1.05, -L * 0.05, -h * 1.15, L * 0.3, -h * 0.35);
-    g.lineTo(L * 0.36, -h * 0.12); g.lineTo(L * 0.36, h * 0.12); g.lineTo(L * 0.3, h * 0.35);
-    g.bezierCurveTo(-L * 0.05, h * 1.1, -L * 0.42, h * 0.95, -L * 0.5, 0);
-    g.closePath(); g.globalAlpha = 0.16; g.fill(); g.globalAlpha = 1; g.stroke();
-    g.beginPath(); g.moveTo(L * 0.36, -h * 0.1); g.lineTo(L * 0.53, -h * 0.8); g.quadraticCurveTo(L * 0.47, 0, L * 0.53, h * 0.8); g.lineTo(L * 0.36, h * 0.1);
-    g.globalAlpha = 0.22; g.fill(); g.globalAlpha = 1; g.stroke();
-    g.lineWidth = lw * 0.4;
-    for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(L * 0.37, i * h * 0.02); g.lineTo(L * 0.5, i * h * 0.17); g.stroke(); }
-    g.lineWidth = lw * 0.9;
-    g.beginPath(); g.moveTo(-L * 0.3, -h * 0.05); g.quadraticCurveTo(0, -h * 0.12, L * 0.36, 0); g.stroke();
-    g.lineWidth = lw * 0.45;
-    for (let i = 0; i < 16; i++) {
-      const t = i / 15, x = -L * 0.26 + t * L * 0.56, yb = -h * 0.1 * (1 - t), hh = h * (0.85 - 0.55 * t);
-      g.beginPath(); g.moveTo(x, yb); g.quadraticCurveTo(x + L * 0.03, yb - hh * 0.5, x + L * 0.045, yb - hh); g.stroke();
-      g.beginPath(); g.moveTo(x, yb); g.quadraticCurveTo(x + L * 0.03, yb + hh * 0.5, x + L * 0.045, yb + hh * 0.95); g.stroke();
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const body = () => {
+      g.beginPath(); g.moveTo(-L * 0.5, 0);
+      g.bezierCurveTo(-L * 0.42, -h * 1.05, -L * 0.05, -h * 1.15, L * 0.3, -h * 0.35);
+      g.lineTo(L * 0.36, -h * 0.12); g.lineTo(L * 0.36, h * 0.12); g.lineTo(L * 0.3, h * 0.35);
+      g.bezierCurveTo(-L * 0.05, h * 1.1, -L * 0.42, h * 0.95, -L * 0.5, 0);
+      g.closePath();
+    };
+    /* organic stain around the body */
+    const st = g.createRadialGradient(-L * 0.05, 0, h * 0.2, -L * 0.05, 0, L * 0.55);
+    st.addColorStop(0, 'rgba(96,58,30,.34)'); st.addColorStop(1, 'rgba(96,58,30,0)');
+    body(); g.fillStyle = st; g.fill();
+    /* raised bones: light edge up-left, shadow down-right */
+    const emboss = (draw, w) => {
+      g.lineWidth = w;
+      g.strokeStyle = 'rgba(255,246,226,.55)'; g.save(); g.translate(-w * 0.45, -w * 0.45); draw(); g.restore();
+      g.strokeStyle = 'rgba(40,20,8,.45)'; g.save(); g.translate(w * 0.4, w * 0.4); draw(); g.restore();
+      g.strokeStyle = col; draw();
+    };
+    const line = (pts) => () => { g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.stroke(); };
+    const curve = (x0, y0, x1, y1, x2, y2) => () => { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x1, y1, x2, y2); g.stroke(); };
+    emboss(() => { body(); g.stroke(); }, lw * 0.55);
+    /* tail fin rays */
+    for (let i = -5; i <= 5; i++) emboss(curve(L * 0.37, i * h * 0.02, L * 0.45, i * h * 0.1, L * 0.53, i * h * 0.16 + (Math.abs(i) === 5 ? 0 : 0)), lw * (0.32 - Math.abs(i) * 0.02));
+    /* ribs, thicker near the spine */
+    for (let i = 0; i < 18; i++) {
+      const t = i / 17, x = -L * 0.25 + t * L * 0.56, yb = -h * 0.08 * (1 - t), hh = h * (0.86 - 0.58 * t);
+      emboss(curve(x, yb, x + L * 0.028, yb - hh * 0.5, x + L * 0.05, yb - hh), lw * (0.42 - t * 0.14));
+      emboss(curve(x, yb, x + L * 0.028, yb + hh * 0.5, x + L * 0.05, yb + hh * 0.95), lw * (0.42 - t * 0.14));
     }
-    g.lineWidth = lw * 0.7;
-    g.beginPath(); g.moveTo(-L * 0.3, -h * 0.8); g.quadraticCurveTo(-L * 0.26, 0, -L * 0.3, h * 0.8); g.stroke();
-    g.beginPath(); g.arc(-L * 0.4, -h * 0.2, h * 0.16, 0, Math.PI * 2); g.stroke();
-    g.beginPath(); g.moveTo(-L * 0.5, h * 0.05); g.lineTo(-L * 0.41, h * 0.26); g.stroke();
-    g.lineWidth = lw * 0.4;
-    for (let i = 0; i < 7; i++) { const x = -L * 0.02 + i * L * 0.035; g.beginPath(); g.moveTo(x, -h * 0.95 + i * h * 0.06); g.lineTo(x + L * 0.05, -h * 1.4 + i * h * 0.1); g.stroke(); }
-    for (let i = 0; i < 6; i++) { const x = L * 0.08 + i * L * 0.032; g.beginPath(); g.moveTo(x, h * 0.78 - i * h * 0.05); g.lineTo(x + L * 0.045, h * 1.22 - i * h * 0.08); g.stroke(); }
-    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-L * 0.25, h * 0.35); g.lineTo(-L * 0.15 + i * L * 0.012, h * 0.7 + i * h * 0.06); g.stroke(); }
+    /* spine as a chain of vertebrae */
+    for (let i = 0; i < 26; i++) {
+      const t = i / 25, x = -L * 0.29 + t * L * 0.64, y = -h * 0.06 * (1 - t) + Math.sin(t * 3) * h * 0.02;
+      const r = lw * (0.75 - t * 0.35);
+      g.fillStyle = 'rgba(255,246,226,.5)'; g.beginPath(); g.ellipse(x - r * 0.3, y - r * 0.3, r * 1.2, r * 0.85, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = col; g.beginPath(); g.ellipse(x, y, r * 1.15, r * 0.8, 0, 0, Math.PI * 2); g.fill();
+    }
+    /* dorsal and anal fin rays */
+    for (let i = 0; i < 9; i++) { const x = -L * 0.04 + i * L * 0.03; emboss(line([x, -h * 0.92 + i * h * 0.05, x + L * 0.05, -h * 1.38 + i * h * 0.09]), lw * 0.26); }
+    for (let i = 0; i < 7; i++) { const x = L * 0.08 + i * L * 0.03; emboss(line([x, h * 0.78 - i * h * 0.04, x + L * 0.045, h * 1.2 - i * h * 0.07]), lw * 0.26); }
+    for (let i = 0; i < 5; i++) emboss(line([-L * 0.25, h * 0.32, -L * 0.15 + i * L * 0.014, h * 0.68 + i * h * 0.06]), lw * 0.24);
+    /* skull: gill cover, eye socket and jaw */
+    g.fillStyle = 'rgba(70,36,16,.22)';
+    g.beginPath(); g.moveTo(-L * 0.5, 0); g.quadraticCurveTo(-L * 0.42, -h * 0.85, -L * 0.29, -h * 0.78); g.quadraticCurveTo(-L * 0.25, 0, -L * 0.29, h * 0.78); g.quadraticCurveTo(-L * 0.42, h * 0.8, -L * 0.5, 0); g.fill();
+    emboss(curve(-L * 0.3, -h * 0.8, -L * 0.25, 0, -L * 0.3, h * 0.8), lw * 0.7);
+    emboss(curve(-L * 0.36, -h * 0.6, -L * 0.33, 0, -L * 0.36, h * 0.55), lw * 0.35);
+    emboss(() => { g.beginPath(); g.arc(-L * 0.405, -h * 0.2, h * 0.15, 0, Math.PI * 2); g.stroke(); }, lw * 0.55);
+    emboss(line([-L * 0.5, h * 0.04, -L * 0.42, h * 0.24, -L * 0.33, h * 0.3]), lw * 0.45);
     g.restore();
   };
 
   /* stone face texture sized to a face, with an optional drawing on top */
-  const faceTex = (c, seed, fw, fh, draw) => S.tex(2048, Math.max(64, Math.round(2048 * fh / fw)), (g, w, h) => {
+  const faceTex = (c, seed, fw, fh, draw) => S.tex(1536, Math.max(64, Math.round(1536 * fh / fw)), (g, w, h) => {
     const r = S.rng(seed);
     g.fillStyle = S.css(c); g.fillRect(0, 0, w, h);
+    S.mottle(g, w, h, r, [[5, 0.24], [16, 0.18], [48, 0.12], [160, 0.08]]);
     for (let i = 0; i < w * h / 160; i++) {
       g.fillStyle = r() < 0.5 ? `rgba(255,250,235,${0.05 + r() * 0.14})` : `rgba(45,22,8,${0.05 + r() * 0.12})`;
       const s = 1 + r() * 2.6; g.fillRect(r() * w, r() * h, s, s);
@@ -57,7 +79,7 @@
   /* ---------------- summary block ---------------- */
   S.def('block', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 5.6);
+    S.plinth(R, 4.9);
     const W = 6.2, D = 3.6, lam = 0.58;
     const ripple = (x) => 0.085 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (x + W / 2) / lam));
     const layers = [
@@ -152,7 +174,7 @@
   /* ---------------- weathering ---------------- */
   S.def('weathering', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 4.4);
+    S.plinth(R, 3.5);
     const rnd = S.rng(21);
     const ex = 1.85, ey = 1.3, ez = 1.45, cy = 1.32, step = 0.4;
     const C = [];
@@ -160,10 +182,13 @@
       const px = x + (rnd() - 0.5) * 0.16, py = y + (rnd() - 0.5) * 0.16, pz = z + (rnd() - 0.5) * 0.16;
       const q = (px / ex) ** 2 + (py / ey) ** 2 + (pz / ez) ** 2;
       if (q > 1) continue;
-      C.push({ p: new T.Vector3(px, py + cy, pz), q, s: [0.34 + rnd() * 0.22, 0.3 + rnd() * 0.24, 0.32 + rnd() * 0.22], r: new T.Euler((rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.9, (rnd() - 0.5) * 0.5), pink: rnd() < 0.42, d: rnd() });
+      const pink = rnd() < 0.42, mica = !pink && rnd() < 0.2;
+      C.push({ p: new T.Vector3(px, py + cy, pz), q, s: mica ? [0.36, 0.14, 0.32] : [0.34 + rnd() * 0.22, 0.3 + rnd() * 0.24, 0.32 + rnd() * 0.22], r: new T.Euler(rnd() * 3, rnd() * 3, rnd() * 3), pink, mica, d: rnd() });
     }
-    const im = S.inst(new T.BoxGeometry(1, 1, 1), S.mat(0xffffff, { roughness: 0.55 }), C.length, R);
-    const pinkC = new T.Color(0xE39595), whiteC = new T.Color(0xF3EFE8), brownC = new T.Color(0x8A5A3B), col = new T.Color();
+    const cg = S.rock(31, { detail: 1, planes: 11, sx: 1, sy: 1, sz: 1 });
+    cg.scale(0.66, 0.66, 0.66);
+    const im = S.inst(cg, S.mat(0xffffff, { roughness: 0.42, flatShading: true, envMapIntensity: 1 }), C.length, R);
+    const pinkC = new T.Color(0xDE8F82), whiteC = new T.Color(0xEDE9E1), micaC = new T.Color(0x2E2A2E), brownC = new T.Color(0x8A5A3B), col = new T.Color();
     const center = new T.Vector3(0, cy, 0);
     const cuts = [new T.Vector3(1, 0.2, 0.3).normalize(), new T.Vector3(-0.2, 1, 0.4).normalize(), new T.Vector3(0.3, -0.1, 1).normalize()];
     const chunks = {};
@@ -189,7 +214,7 @@
       }
     }
     const pk = C.filter((c) => c.pink).sort((a, b) => (b.p.z + b.p.y * 0.3) - (a.p.z + a.p.y * 0.3))[0];
-    const wh = C.filter((c) => !c.pink).sort((a, b) => (b.p.z + b.p.y * 0.5) - (a.p.z + a.p.y * 0.5))[0];
+    const wh = C.filter((c) => !c.pink && !c.mica).sort((a, b) => (b.p.z + b.p.y * 0.5) - (a.p.z + a.p.y * 0.5))[0];
     const L1 = S.label(sc, 'قطع وحبيبات أصغر', [0.4, 0.35, 2.9], { show: false });
     const L2 = S.label(sc, 'معادن أقل استقراراً كيميائياً', [pk.p.x, pk.p.y + 0.3, pk.p.z], { show: false, cls: 'on' });
     const L3 = S.label(sc, 'الحبيبات المتبقية', [wh.p.x, wh.p.y + 0.3, wh.p.z], { show: false, cls: 'b' });
@@ -200,7 +225,7 @@
       for (let i = 0; i < C.length; i++) {
         const c = C[i]; let s = 1;
         v.copy(c.p); o.quaternion.setFromEuler(c.r);
-        col.copy(c.pink ? pinkC : whiteC);
+        col.copy(c.pink ? pinkC : c.mica ? micaC : whiteC);
         if (mode === 'phys' && p > 0) {
           const k = chunks[c.ch], e = S.ease.io(S.clamp(p / 0.6, 0, 1));
           qq.copy(idQ).slerp(k.q, e);

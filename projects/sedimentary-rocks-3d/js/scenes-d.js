@@ -186,9 +186,10 @@
     const baseTex = S.tex(CW, CH, (g, w, h) => {
       const r = S.rng(4);
       g.fillStyle = '#E2CF9A'; g.fillRect(0, 0, w, h);
+      S.mottle(g, w, h, r, [[4, 0.22], [12, 0.18], [40, 0.12], [140, 0.08]]);
       for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,250,235,.18)' : 'rgba(70,40,10,.1)'; const s = 1 + r() * 2.4; g.fillRect(r() * w, r() * h, s, s); }
       for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(120,80,30,.12)'; g.lineWidth = 3; const yy = r() * h; g.beginPath(); g.moveTo(0, yy); g.bezierCurveTo(w * 0.3, yy + 8, w * 0.6, yy - 8, w, yy + 4); g.stroke(); }
-      S.drawFish(g, w * 0.52, h * 0.5, w * 0.74, 'rgba(110,50,20,.92)', 7);
+      S.drawFish(g, w * 0.52, h * 0.5, w * 0.74, 'rgba(104,58,26,.95)', 9);
     });
     const stoneM = S.mat(0xD9C08E, { map: S.stoneTex(0xD9C08E, 8) });
     S.mesh(new T.BoxGeometry(TW, TH, 0.45), [stoneM, stoneM, stoneM, stoneM, S.mat(0xffffff, { map: baseTex }), stoneM], tab, [0, 0, 0]);
@@ -198,6 +199,7 @@
       const r = S.rng(6);
       og.globalCompositeOperation = 'source-over';
       og.fillStyle = '#A97F4E'; og.fillRect(0, 0, CW, CH);
+      S.mottle(og, CW, CH, r, [[5, 0.26], [16, 0.18], [60, 0.12]]);
       for (let i = 0; i < 14000; i++) { og.fillStyle = r() < 0.5 ? 'rgba(240,215,170,.18)' : 'rgba(60,35,12,.16)'; const s = 1 + r() * 3; og.fillRect(r() * CW, r() * CH, s, s); }
       for (let i = 0; i < 9; i++) { og.strokeStyle = 'rgba(70,40,14,.25)'; og.lineWidth = 2 + r() * 3; const yy = r() * CH; og.beginPath(); og.moveTo(0, yy); og.bezierCurveTo(CW * 0.3, yy + 10, CW * 0.6, yy - 10, CW, yy + 5); og.stroke(); }
     };
@@ -276,7 +278,7 @@
     const Lr = S.label(sc, '', [0, 0.9, 0], { cls: 'b', show: false });
     for (let i = 0; i < 5; i++) {
       const gg = new T.BoxGeometry(3.4 - i * 0.12, LH, 2.6 - i * 0.08);
-      const ghost = new T.LineSegments(new T.EdgesGeometry(gg), new T.LineBasicMaterial({ color: 0xf8e9c8, transparent: true, opacity: 0.55 }));
+      const ghost = new T.LineSegments(new T.EdgesGeometry(gg), new T.LineBasicMaterial({ color: 0xE2B95C, transparent: true, opacity: 0.7 }));
       ghost.position.y = i * LH + LH / 2; R.add(ghost);
     }
     const add = (ok) => {
@@ -288,7 +290,7 @@
         layers.push(m);
         S.anim(1, (t) => { const b = t < 0.75 ? S.ease.inq(t / 0.75) : 1 - Math.sin((t - 0.75) / 0.25 * Math.PI) * 0.06; m.position.y = yT + (1 - b) * 6; m.rotation.y = (1 - t) * 0.6; });
       } else {
-        const m = S.mesh(S.rock(800 + misses.length, { detail: 2, round: 0.5 }), S.mat(0x9AA3A6, { flatShading: true }), R);
+        const m = S.mesh(S.rock(800 + misses.length, { detail: 2, round: 0.5 }), S.mat(0x9AA3A6, { roughness: 0.6 }), R);
         m.scale.setScalar(0.25); misses.push(m);
         const top = layers.length * LH + 0.25, dir = misses.length % 2 ? 1 : -1;
         S.anim(1.6, (t) => {

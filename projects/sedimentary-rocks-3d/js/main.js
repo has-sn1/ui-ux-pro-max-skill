@@ -1,47 +1,58 @@
-/* Lesson slides, the separate quiz page, navigation and stage controls. */
+/* The stacked lesson page, the separate quiz page, the section rail and stage controls. */
 (() => {
   const S = window.S || {};
   const $ = (id) => document.getElementById(id);
-  const app = $('app'), deck = $('deck'), slides = [...deck.querySelectorAll('.slide')], toc = $('toc');
-  const quizPage = $('quizpage'), bar = $('bar'), toQuiz = $('toquiz');
-  const hint = $('hint'), pf = $('pf'), prev = $('prev'), next = $('next'), nextL = $('nextl');
+  const app = $('app'), deck = $('deck'), slides = [...deck.querySelectorAll('.slide')], rail = $('rail');
+  const quizPage = $('quizpage'), toQuiz = $('toquiz'), hint = $('hint'), stage = $('stage');
   const ctls = [...document.querySelectorAll('.ctl')];
-  toc.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}">${s.dataset.short}</button>`).join('');
+  rail.innerHTML = slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="${s.dataset.short}"><span aria-hidden="true">${s.dataset.short}</span></button>`).join('');
+  const dots = [...rail.children];
   const idxOf = (n) => slides.findIndex((s) => s.dataset.name === n);
   const last = slides.length - 1;
+  const phone = matchMedia('(max-width:599px)');
   const setHash = (h) => { try { history.replaceState(null, '', '#' + h); } catch (e) { /* sandboxed */ } };
 
-  let mode = 'lesson', cur = -1, seen = 0, lock = -1, lockT = 0;
+  let mode = 'lesson', cur = -1, seen = 0, lock = -1, lockT = 0, pin = -1, pinY = 0, actT = 0;
   const setActive = (i) => {
     if (mode !== 'lesson' || i < 0 || i === cur) return;
     cur = seen = i;
     const s = slides[i];
-    pf.style.width = ((i + 1) / slides.length * 100) + '%';
-    prev.disabled = i === 0;
-    nextL.textContent = i === last ? 'الاختبار' : 'التالي';
-    next.setAttribute('aria-label', i === last ? 'اذهب إلى الاختبار' : 'الشريحة التالية');
-    [...toc.children].forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
-    const tb = toc.children[i];
-    if (tb && toc.offsetParent) toc.scrollTo({ left: tb.offsetLeft - toc.clientWidth / 2 + tb.clientWidth / 2, behavior: S.reduce ? 'auto' : 'smooth' });
+    slides.forEach((x, j) => x.classList.toggle('cur', j === i));
+    dots.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
     ctls.forEach((c) => c.classList.toggle('on', c.dataset.for === s.dataset.name));
     hint.textContent = s.dataset.hint || ''; hint.hidden = !s.dataset.hint;
     if (S.go) S.go(s.dataset.scene, s.dataset.view);
     setHash(s.dataset.name);
   };
-  const slideObs = new IntersectionObserver((es) => {
-    for (const e of es) {
-      if (!e.isIntersecting || e.intersectionRatio < 0.6) continue;
-      const i = slides.indexOf(e.target);
-      if (lock >= 0) { if (i !== lock) continue; lock = -1; }
-      setActive(i);
-    }
-  }, { root: deck, threshold: [0.6] });
-  slides.forEach((s) => slideObs.observe(s));
+
+  /* the section that crosses the reading line drives the 3D stage */
+  const readY = () => {
+    if (phone.matches) { const h = stage.offsetHeight; return h + (innerHeight - h) * 0.3; }
+    return innerHeight * 0.42;
+  };
+  const measure = () => {
+    if (mode !== 'lesson') return;
+    if (pin >= 0) { if (Math.abs(scrollY - pinY) < 160) return; pin = -1; }
+    const y = readY();
+    let i = 0;
+    for (let k = 0; k < slides.length; k++) if (slides[k].getBoundingClientRect().top <= y) i = k;
+    if (lock >= 0) { if (i !== lock) return; lock = -1; }
+    setActive(i);
+  };
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; measure(); });
+  }, { passive: true });
+  addEventListener('scrollend', () => { if (lock >= 0) { lock = -1; measure(); } });
+  addEventListener('resize', measure);
+
   const goTo = (i, smooth = true) => {
     i = Math.max(0, Math.min(last, i));
-    lock = i; clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; }, 1400);
-    slides[i].scrollIntoView({ behavior: smooth && !S.reduce ? 'smooth' : 'auto', block: 'nearest', inline: 'start' });
-    slides[i].scrollTop = 0;
+    pin = -1;
+    lock = i; clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; measure(); }, 1500);
+    slides[i].scrollIntoView({ behavior: smooth && !S.reduce ? 'smooth' : 'auto', block: 'start' });
     setActive(i);
   };
 
@@ -49,31 +60,22 @@
   const openQuiz = () => {
     if (mode === 'quiz') return;
     mode = 'quiz'; app.dataset.mode = 'quiz';
-    deck.hidden = true; bar.hidden = true; quizPage.hidden = false; quizPage.scrollTop = 0;
-    [...toc.children].forEach((b) => b.setAttribute('aria-current', 'false'));
-    toQuiz.setAttribute('aria-current', 'page');
+    deck.hidden = true; quizPage.hidden = false; rail.hidden = true; toQuiz.hidden = true;
+    slides.forEach((x) => x.classList.remove('cur'));
     ctls.forEach((c) => c.classList.remove('on'));
     hint.textContent = 'كل إجابة صحيحة تضيف طبقة إلى صخرك'; hint.hidden = false;
     if (S.go) S.go('quiz');
     setHash('quiz');
+    scrollTo({ top: 0, behavior: 'auto' });
   };
   const openLesson = (i, smooth = true) => {
     if (mode !== 'lesson') {
       mode = 'lesson'; app.dataset.mode = 'lesson';
-      quizPage.hidden = true; deck.hidden = false; bar.hidden = false;
-      toQuiz.removeAttribute('aria-current');
+      quizPage.hidden = true; deck.hidden = false; rail.hidden = false; toQuiz.hidden = false;
       cur = -1; smooth = false;
     }
     goTo(i, smooth);
   };
-
-  prev.addEventListener('click', () => goTo(cur - 1));
-  next.addEventListener('click', () => { if (cur >= last) openQuiz(); else goTo(cur + 1); });
-  document.addEventListener('keydown', (e) => {
-    if (mode !== 'lesson' || (e.target.closest && e.target.closest('input,textarea,select'))) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); if (cur < last) goTo(cur + 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur - 1); }
-  });
 
   /* full screen, where the browser allows it */
   const fs = $('fs'), root = document.documentElement;
@@ -89,7 +91,6 @@
       const on = !!document.fullscreenElement;
       fs.setAttribute('aria-pressed', String(on));
       fs.setAttribute('aria-label', on ? 'الخروج من ملء الشاشة' : 'ملء الشاشة');
-      fs.querySelector('span').textContent = on ? 'الخروج من ملء الشاشة' : 'ملء الشاشة';
     });
   }
 
@@ -116,10 +117,23 @@
       else openLesson(n === 'lesson' ? seen : Math.max(0, idxOf(n)));
       return;
     }
-    const t = e.target.closest('#toc button');
+    const t = e.target.closest('#rail button');
     if (t) { openLesson(+t.dataset.i); return; }
     const a = e.target.closest('[data-act]');
-    if (a) { if (S.act) S.act(a.dataset.act, a); press(a.dataset.act); return; }
+    if (a) {
+      const sec = a.closest('.slide'), k = sec ? slides.indexOf(sec) : -1;
+      clearTimeout(actT);
+      if (k >= 0 && k !== cur) {
+        /* a card in a section that is not on the stage yet: bring its scene first, then act */
+        lock = -1; pin = k; pinY = scrollY;
+        setActive(k);
+        actT = setTimeout(() => { if (S.act) S.act(a.dataset.act, a); press(a.dataset.act); }, 260);
+        return;
+      }
+      if (S.act) S.act(a.dataset.act, a);
+      press(a.dataset.act);
+      return;
+    }
     const u = e.target.closest('[data-ui]');
     if (!u) return;
     if (u.dataset.ui === 'next') goTo(cur + 1);
@@ -178,6 +192,7 @@
       li.append(b, t, a); rev.append(li);
     });
     if (S.quiz) S.quiz.done(score);
+    if (quizPage.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: S.reduce ? 'auto' : 'smooth' });
   };
   qnext.addEventListener('click', () => { if (qi < qs.length - 1) { qi++; showQ(qi); qs[qi].querySelector('.opt').focus({ preventScroll: true }); } else finish(); });
   $('qre').addEventListener('click', () => {
@@ -190,7 +205,7 @@
     qsc.textContent = 'الطبقات: 0';
     if (S.quiz) S.quiz.reset();
     showQ(0);
-    quizPage.scrollTop = 0;
+    scrollTo({ top: 0, behavior: 'auto' });
   });
   showQ(0);
 
@@ -205,6 +220,7 @@
   };
   const start = (data) => {
     data = data || {};
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (Array.isArray(data.answers) && data.answers.length) {
       if (S.prebuild) S.prebuild(['quiz']);
       data.answers.forEach((j, k) => { if (typeof j === 'number' && qs[k]) choose(k, j, true); });
@@ -216,7 +232,8 @@
     else {
       let i = idxOf(h);
       if (i < 0 && data.slide) i = idxOf(data.slide);
-      goTo(Math.max(0, i), false);
+      i = Math.max(0, i);
+      if (i > 0) goTo(i, false); else { scrollTo(0, 0); setActive(0); }
     }
     if (S.prebuild) {
       const order = [...new Set(slides.map((s) => s.dataset.scene)), 'quiz'];

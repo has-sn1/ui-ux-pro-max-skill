@@ -4,39 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تشكل الصخور الرسوبية</title>
-<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد بحجم شاشة اللابتوب والكمبيوتر لدرس تشكل الصخور الرسوبية: التجوية والتعرية والترسيب والتصخر والسمنتة والتطبق وعلامات النيم والاستدارة والأحافير. يتنقل الطالب بين أقسام الدرس بجانب مشاهد ثلاثية الأبعاد كبيرة يديرها ويتفاعل معها، وله صفحة اختبار مستقلة من خمسة أسئلة يبني فيها صخراً طبقة بعد طبقة. ألوان رملية وطينية دافئة. Interactive 3D lesson presentation with a separate quiz page about sedimentary rock formation.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23B5532F'/%3E%3Crect x='2' y='14' width='44' height='8' fill='%23E3C48E'/%3E%3Crect x='2' y='26' width='44' height='6' fill='%23F1E2C4'/%3E%3C/svg%3E">
+<meta name="claude:search" content="عرض تفاعلي ثلاثي الأبعاد لدرس تشكل الصخور الرسوبية بصفحة واحدة كبيرة للابتوب والكمبيوتر، تتتابع فيها أقسام الدرس من الأعلى إلى الأسفل بجانب مشهد ثلاثي الأبعاد ثابت يتغير مع كل قسم: التجوية والتعرية والترسيب والتصخر والسمنتة والتطبق وعلامات النيم والاستدارة والأحافير، وصفحة اختبار مستقلة من خمسة أسئلة. ألوان بنفسجية داكنة مع لمسات ذهبية. Interactive 3D lesson page with stacked sections and a separate quiz about sedimentary rock formation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23301934'/%3E%3Crect x='2' y='14' width='44' height='8' fill='%23E7BE5E'/%3E%3Crect x='2' y='26' width='44' height='6' fill='%23B59BC2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="app">
-<header class="top">
-  <a class="brand" href="#cover" data-go="cover" aria-label="طبقات: العودة إلى البداية">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <defs><clipPath id="lc"><circle cx="24" cy="24" r="21"/></clipPath></defs>
-      <g clip-path="url(#lc)">
-        <rect width="48" height="48" fill="#A9CBD9"/>
-        <path d="M0 21c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3V48H0Z" fill="#E3C48E"/>
-        <rect y="25" width="48" height="5" fill="#C98B3E"/>
-        <rect y="30" width="48" height="6" fill="#B5532F"/>
-        <rect y="36" width="48" height="3" fill="#F1E2C4"/>
-        <rect y="39" width="48" height="9" fill="#7A4B30"/>
-        <circle cx="10" cy="44.5" r="2.6" fill="#E3C48E"/><circle cx="18" cy="45" r="2.2" fill="#D9A866"/><circle cx="25" cy="44" r="2.6" fill="#E3C48E"/><circle cx="32" cy="45" r="2" fill="#D9A866"/><circle cx="38" cy="44.5" r="2.4" fill="#E3C48E"/>
-        <circle cx="14" cy="41" r="1.2" fill="#E3C48E"/><circle cx="22" cy="40.8" r="1" fill="#E3C48E"/><circle cx="29" cy="41" r="1.2" fill="#E3C48E"/><circle cx="35" cy="40.8" r="1" fill="#E3C48E"/>
-      </g>
-      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    </svg>
-    <span><b>طبقات</b><small>تشكل الصخور الرسوبية</small></span>
-  </a>
-  <nav class="toc" id="toc" aria-label="أقسام الدرس"></nav>
-  <div class="acts">
-    <button type="button" class="btn" id="fs" hidden aria-pressed="false" aria-label="ملء الشاشة"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>ملء الشاشة</span></button>
-    <button type="button" class="btn p" id="toquiz" data-go="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17"/></svg>الاختبار</button>
-  </div>
-</header>
+<div id="app" data-mode="lesson">
+<nav class="rail" id="rail" aria-label="أقسام الدرس"></nav>
 
 <main class="main">
   <div class="stage" id="stage">
@@ -44,6 +21,10 @@
     <div id="labels"></div>
     <div class="load" id="load">جارٍ تجهيز المشاهد ثلاثية الأبعاد…</div>
     <div class="hint" id="hint" hidden></div>
+    <div class="tools">
+      <button type="button" class="ico" id="fs" hidden aria-pressed="false" aria-label="ملء الشاشة"><svg class="fs-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="fs-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+      <button type="button" class="btn p" id="toquiz" data-go="quiz" aria-label="الاختبار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17"/></svg><span>الاختبار</span></button>
+    </div>
 
     <div class="ctl" data-for="weathering">
       <div class="seg" role="group" aria-label="نوع التجوية">
@@ -107,11 +88,31 @@
 
   <div class="deck" id="deck">
 
-    <section class="slide" data-name="cover" data-scene="block" data-view="cover" data-short="البداية" data-hint="اسحب لتدوير الصخر، وقرّب بعجلة الفأرة أو بإصبعين">
+    <section class="slide hero" data-name="cover" data-scene="block" data-view="cover" data-short="البداية" data-hint="اسحب لتدوير الصخر، وللتقريب Ctrl مع عجلة الفأرة">
       <div class="in">
+        <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><clipPath id="LC"><circle cx="24" cy="24" r="21"/></clipPath></defs>
+      <g clip-path="url(#LC)">
+        <rect width="48" height="48" fill="#D8C8E0"/>
+        <path d="M0 21c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3V48H0Z" fill="#E7BE5E"/>
+        <rect y="25" width="48" height="5" fill="#C8962E"/>
+        <rect y="30" width="48" height="6" fill="#6E4A7E"/>
+        <rect y="36" width="48" height="3" fill="#F3E9D6"/>
+        <rect y="39" width="48" height="9" fill="#301934"/>
+        <circle cx="10" cy="44.5" r="2.6" fill="#E7BE5E"/><circle cx="18" cy="45" r="2.2" fill="#B59BC2"/><circle cx="25" cy="44" r="2.6" fill="#E7BE5E"/><circle cx="32" cy="45" r="2" fill="#B59BC2"/><circle cx="38" cy="44.5" r="2.4" fill="#E7BE5E"/>
+      </g>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#E7BE5E" stroke-width="2.5"/>
+    </svg>
+          <span><b>طبقات</b><small>عرض تفاعلي ثلاثي الأبعاد</small></span>
+        </div>
         <p class="lead">الدرس 3-4</p>
         <h1>تشكّل الصخور الرسوبية</h1>
-        <p>عرض تفاعلي ثلاثي الأبعاد للدرس، ومعه صفحة اختبار مستقلة من 5 أسئلة.</p>
+        <p class="intro">انزل في الصفحة لتتابع أقسام الدرس واحداً تحت الآخر، والمشهد ثلاثي الأبعاد بجانبها يتغير مع كل قسم.</p>
+        <div class="student" aria-label="بيانات الطالب">
+          <div><span>اسم الطالب</span><b>محمد الصقر</b></div>
+          <div><span>الشعبة</span><b class="ltr">303</b></div>
+        </div>
         <h3>أهداف الدرس</h3>
         <ol class="goals">
           <li><span><b>تتبع</b> تشكّل الصخور الرسوبية.</span></li>
@@ -119,8 +120,8 @@
           <li><span><b>تصف</b> مظاهر الصخور الرسوبية.</span></li>
         </ol>
         <div class="qnav">
-          <button type="button" class="btn p" data-ui="next">ابدأ العرض<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6 9 12l6 6"/></svg></button>
-          <button type="button" class="btn" data-go="quiz">اذهب إلى الاختبار</button>
+          <button type="button" class="btn g" data-ui="next">ابدأ الدرس<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" class="btn o" data-go="quiz">اذهب إلى الاختبار</button>
         </div>
       </div>
     </section>
@@ -235,9 +236,9 @@
         <p class="def">تتشكل عندما تترسب الرسوبيات في تموجات صغيرة بفعل الرياح أو الأمواج أو التيارات النهرية.</p>
         <div class="two">
           <button type="button" class="card" data-act="sym" aria-pressed="true"><span class="h4">علامات نيم متناظرة</span>
-            <svg class="pf" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M42 7h36M46 3l-4 4 4 4M74 3l4 4-4 4" stroke="var(--blue)"/><path d="M0 36C7 36 9 18 12 18S17 36 24 36 33 18 36 18 41 36 48 36 57 18 60 18 65 36 72 36 81 18 84 18 89 36 96 36 105 18 108 18 113 36 120 36" stroke="var(--terra)"/></svg></button>
+            <svg class="pf" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M42 7h36M46 3l-4 4 4 4M74 3l4 4-4 4" stroke="var(--blue)"/><path d="M0 36C7 36 9 18 12 18S17 36 24 36 33 18 36 18 41 36 48 36 57 18 60 18 65 36 72 36 81 18 84 18 89 36 96 36 105 18 108 18 113 36 120 36" stroke="var(--pri)"/></svg></button>
           <button type="button" class="card" data-act="asym" aria-pressed="false"><span class="h4">علامات نيم غير متناظرة</span>
-            <svg class="pf" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M40 7h40M76 3l4 4-4 4" stroke="var(--blue)"/><path d="M0 36C9 35 15 20 19 18 21 18 22 32 24 36 33 35 39 20 43 18 45 18 46 32 48 36 57 35 63 20 67 18 69 18 70 32 72 36 81 35 87 20 91 18 93 18 94 32 96 36 105 35 111 20 115 18 117 18 118 32 120 36" stroke="var(--terra)"/></svg></button>
+            <svg class="pf" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M40 7h40M76 3l4 4-4 4" stroke="var(--blue)"/><path d="M0 36C9 35 15 20 19 18 21 18 22 32 24 36 33 35 39 20 43 18 45 18 46 32 48 36 57 35 63 20 67 18 69 18 70 32 72 36 81 35 87 20 91 18 93 18 94 32 96 36 105 35 111 20 115 18 117 18 118 32 120 36" stroke="var(--pri)"/></svg></button>
         </div>
       </div>
     </section>
@@ -293,12 +294,35 @@
       </div>
     </section>
 
+    <footer class="endnote">
+      <div class="in">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><clipPath id="LC2"><circle cx="24" cy="24" r="21"/></clipPath></defs>
+      <g clip-path="url(#LC2)">
+        <rect width="48" height="48" fill="#D8C8E0"/>
+        <path d="M0 21c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3 3-3 6-3 3 3 6 3V48H0Z" fill="#E7BE5E"/>
+        <rect y="25" width="48" height="5" fill="#C8962E"/>
+        <rect y="30" width="48" height="6" fill="#6E4A7E"/>
+        <rect y="36" width="48" height="3" fill="#F3E9D6"/>
+        <rect y="39" width="48" height="9" fill="#301934"/>
+        <circle cx="10" cy="44.5" r="2.6" fill="#E7BE5E"/><circle cx="18" cy="45" r="2.2" fill="#B59BC2"/><circle cx="25" cy="44" r="2.6" fill="#E7BE5E"/><circle cx="32" cy="45" r="2" fill="#B59BC2"/><circle cx="38" cy="44.5" r="2.4" fill="#E7BE5E"/>
+      </g>
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#E7BE5E" stroke-width="2.5"/>
+    </svg>
+        <p class="lead">الدرس 3-4 · تشكّل الصخور الرسوبية</p>
+        <dl class="student">
+          <div><dt>إعداد الطالب</dt><dd>محمد الصقر</dd></div>
+          <div><dt>الشعبة</dt><dd class="ltr">303</dd></div>
+        </dl>
+        <div class="qnav"><button type="button" class="btn g" data-go="quiz">ابدأ الاختبار</button><button type="button" class="btn o" data-go="cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>العودة إلى البداية</button></div>
+      </div>
+    </footer>
   </div>
 
   <section class="quizpage" id="quizpage" hidden aria-label="اختبار الدرس">
     <div class="in" id="qz">
       <div class="qtop">
-        <p class="lead">اختبار الدرس</p>
+        <p class="who"><span>الطالب: <b>محمد الصقر</b></span><span>الشعبة: <b class="ltr">303</b></span></p>
         <button type="button" class="btn" data-go="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>العودة إلى الدرس</button>
       </div>
       <h2>اختبر نفسك</h2>
@@ -377,11 +401,6 @@
   </section>
 </main>
 
-<footer class="bar" id="bar">
-  <button type="button" class="btn" id="prev" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg><span>السابق</span></button>
-  <div class="prog"><div class="track"><i id="pf"></i></div></div>
-  <button type="button" class="btn" id="next" aria-label="الشريحة التالية"><span id="nextl">التالي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6 9 12l6 6"/></svg></button>
-</footer>
 </div>
 
 <script src="js/three.min.js"></script>

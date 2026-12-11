@@ -157,7 +157,7 @@
   /* ---------------- deposition ---------------- */
   S.def('deposition', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 5.4);
+    S.plinth(R, 5.0);
     const BW = 8, BD = 1.4, BH = 3.2, x0 = -BW / 2;
     const glass = S.mesh(new T.BoxGeometry(BW, BH, BD), S.mat(0xdff3ff, { transparent: true, opacity: 0.1, roughness: 0.1, depthWrite: false }), R, [0, BH / 2, 0], { cast: false, recv: false });
     glass.renderOrder = 2;

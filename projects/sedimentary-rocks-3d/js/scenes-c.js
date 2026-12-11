@@ -6,7 +6,7 @@
   /* ---------------- lithification / compaction ---------------- */
   S.def('lithify', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 5);
+    S.plinth(R, 4.4);
     const CW = 2.3, CD = 1.8, gap = 0.6, base = 0.3;
     const cxC = -(CW / 2 + gap / 2), cxS = CW / 2 + gap / 2;
     S.mesh(S.slab(CW * 2 + gap + 0.4, base, CD + 0.3, { seed: 4, jit: 0.03 }), S.mat(0x7A4B30, { map: S.stoneTex(0x7A4B30, 3) }), R, [0, base / 2, 0]);
@@ -89,12 +89,12 @@
   /* ---------------- cementation ---------------- */
   S.def('cement', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 4.2);
+    S.plinth(R, 3.4);
     const grp = new T.Group(); grp.position.y = 1.55; R.add(grp);
     const BX = 2.0, BY = 1.25, BZ = 1.0;
-    const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(BX * 2 + 0.3, BY * 2 + 0.3, BZ * 2 + 0.3)), new T.LineBasicMaterial({ color: 0xf6efe0, transparent: true, opacity: 0.65 }));
+    const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(BX * 2 + 0.62, BY * 2 + 0.62, BZ * 2 + 1.0)), new T.LineBasicMaterial({ color: 0xf6efe0, transparent: true, opacity: 0.65 }));
     grp.add(edges);
-    const water = S.mesh(new T.BoxGeometry(BX * 2 + 0.25, BY * 2 + 0.25, BZ * 2 + 0.25), S.mat(0x4FA3C7, { transparent: true, opacity: 0.22, roughness: 0.15, depthWrite: false }), grp, null, { cast: false, recv: false });
+    const water = S.mesh(new T.BoxGeometry(BX * 2 + 0.58, BY * 2 + 0.58, BZ * 2 + 0.96), S.mat(0x4FA3C7, { transparent: true, opacity: 0.22, roughness: 0.15, depthWrite: false }), grp, null, { cast: false, recv: false });
     water.renderOrder = 1;
     const rnd = S.rng(77), G = [];
     for (let tries = 0; tries < 4000 && G.length < 26; tries++) {
@@ -104,11 +104,11 @@
     }
     const yel = [0xE6BE55, 0xEBC866, 0xDDB24A, 0xE9C35C];
     G.forEach((g, i) => {
-      g.m = S.mesh(S.rock(200 + i, { detail: 2, round: 0.72 }), S.mat(yel[i % 4], { flatShading: true, roughness: 0.75 }), grp);
+      g.m = S.mesh(S.rock(200 + i, { detail: 4, round: 0.86 }), S.mat(yel[i % 4], { roughness: 0.72, envMapIntensity: 0.8 }), grp);
       g.m.position.copy(g.p); g.m.scale.setScalar(g.r); g.m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
       g.v = new T.Vector3((rnd() - 0.5), (rnd() - 0.5), (rnd() - 0.5)).normalize();
     });
-    const cemM = S.mat(0xE9ECEE, { flatShading: true, roughness: 0.5 });
+    const cemM = S.mat(0xF1F3F6, { flatShading: true, roughness: 0.22, metalness: 0.05, envMapIntensity: 1.2 });
     const bridges = [];
     for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
       const a = G[i], b = G[j], d = a.p.distanceTo(b.p);
@@ -132,7 +132,7 @@
     grp.add(flow);
     const front = G.slice().sort((a, b) => b.p.z + b.p.y * 0.2 - (a.p.z + a.p.y * 0.2))[0];
     const fb = bridges.filter((b) => b.a).sort((a, b) => b.m.position.z - a.m.position.z)[0] || bridges[0];
-    const Lw = S.label(sc, 'المياه الجوفية', [BX - 0.2, BY + 0.1, BZ + 0.1], { obj: grp, cls: 'b' });
+    const Lw = S.label(sc, 'المياه الجوفية', [BX - 0.2, BY + 0.3, BZ + 0.48], { obj: grp, cls: 'b' });
     const Lg = S.label(sc, 'حبيبات رسوبية', [front.p.x, front.p.y + front.r, front.p.z], { obj: grp });
     const Lc = S.label(sc, 'تتكون مادة لاحمة بين الحبيبات', [fb.m.position.x, fb.m.position.y + 0.1, fb.m.position.z], { obj: grp, show: false, cls: 'on' });
     const Lr = S.label(sc, 'صخر صلب', [0, BY + 0.35, 0], { obj: grp, show: false, cls: 'on' });
@@ -180,7 +180,7 @@
   /* ---------------- horizontal bedding: mesa ---------------- */
   S.def('bedding', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 6.2);
+    S.plinth(R, 5.5);
     const outline = (r0, s) => {
       const sh = new T.Shape(), n = 64;
       for (let i = 0; i < n; i++) {
@@ -236,7 +236,7 @@
   /* ---------------- bedding types: graded vs cross ---------------- */
   S.def('btypes', (sc, S, T) => {
     const R = sc.root;
-    S.plinth(R, 5.6);
+    S.plinth(R, 5.0);
     const GX = -2.5, CX = 2.6, GW = 2.4, GD = 1.4, GH = 3.2;
     const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(GW, GH, GD)), new T.LineBasicMaterial({ color: 0xf6efe0, transparent: true, opacity: 0.7 }));
     edges.position.set(GX, GH / 2, 0); R.add(edges);

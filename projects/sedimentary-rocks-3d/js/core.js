@@ -24,25 +24,46 @@
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 300);
   S.scene = scene; S.cam = cam; S.renderer = renderer;
 
-  const hemi = new T.HemisphereLight(0xfff3dc, 0x6a4a35, 0.52);
-  const sun = new T.DirectionalLight(0xffefd8, 0.72);
+  const hemi = new T.HemisphereLight(0xf6efff, 0x3a2540, 0.3);
+  const sun = new T.DirectionalLight(0xfff1dc, 0.8);
   sun.position.set(-7, 13, 9);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-  const fill = new T.DirectionalLight(0xcfe2ff, 0.18);
+  const fill = new T.DirectionalLight(0xd9c8ff, 0.16);
   fill.position.set(8, 5, -7);
   scene.add(hemi, sun, sun.target, fill);
+
+  /* soft studio environment: ambient light and gentle reflections on every stone */
+  try {
+    const pm = new T.PMREMGenerator(renderer), es = new T.Scene();
+    const sg = new T.SphereGeometry(20, 48, 24), pa = sg.attributes.position, cols = [];
+    const top = new T.Color(0xfff4e6), mid = new T.Color(0xcdb9da), bot = new T.Color(0x2a1630), c = new T.Color();
+    for (let i = 0; i < pa.count; i++) {
+      const y = pa.getY(i) / 20;
+      if (y > 0) c.copy(mid).lerp(top, Math.pow(y, 0.6)); else c.copy(mid).lerp(bot, Math.pow(-y, 0.5));
+      cols.push(c.r, c.g, c.b);
+    }
+    sg.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    es.add(new T.Mesh(sg, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    const box = (x, y, z, w, h, k) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k * 0.97, k * 0.92), side: T.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m);
+    };
+    box(-8, 12, 8, 10, 6, 2.6); box(12, 6, -6, 6, 8, 1.4);
+    scene.environment = pm.fromScene(es, 0.04).texture;
+    pm.dispose();
+  } catch (e) { /* lights alone */ }
 
   const theme = () => {
     const r = document.documentElement.dataset.theme;
     const dark = r === 'dark' || (r !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     S.dark = dark;
-    hemi.intensity = dark ? 0.44 : 0.52;
-    hemi.color.setHex(dark ? 0xc9d6ff : 0xfff3dc);
-    sun.intensity = dark ? 0.66 : 0.72;
+    hemi.intensity = dark ? 0.26 : 0.3;
+    hemi.color.setHex(dark ? 0xd2c4ff : 0xf6efff);
+    sun.intensity = dark ? 0.74 : 0.8;
     sun.color.setHex(dark ? 0xffd6b0 : 0xffefd8);
   };
   theme();
@@ -63,7 +84,7 @@
   };
   S.noise = (x, y, z, s = 0) => Math.sin(x * 1.7 + z * 0.9 + s) * 0.5 + Math.sin(z * 2.3 - x * 0.7 + s * 2.1 + y) * 0.3 + Math.sin((x + z) * 4.1 + y * 3 + s * 3.3) * 0.15;
   S.css = (hex) => '#' + hex.toString(16).padStart(6, '0');
-  S.mat = (c, p) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.9, metalness: 0 }, p || {}));
+  S.mat = (c, p) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.9, metalness: 0, envMapIntensity: 0.65 }, p || {}));
   S.mesh = (g, m, parent, pos, o) => {
     const x = new T.Mesh(g, m);
     x.castShadow = !(o && o.cast === false);
@@ -78,9 +99,24 @@
     const t = new T.CanvasTexture(c); t.anisotropy = 4;
     return t;
   };
+  /* soft multi-scale variation, like real stone */
+  S.mottle = (g, w, h, r, layers) => {
+    g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    for (const [cells, a] of layers) {
+      const nw = Math.max(2, Math.round(cells)), nh = Math.max(2, Math.round(cells * h / w));
+      const c = document.createElement('canvas'); c.width = nw; c.height = nh;
+      const cg = c.getContext('2d'), im = cg.createImageData(nw, nh);
+      for (let i = 0; i < nw * nh; i++) { const v = (r() * 255) | 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+      cg.putImageData(im, 0, 0);
+      g.globalAlpha = a; g.globalCompositeOperation = 'overlay';
+      g.drawImage(c, 0, 0, w, h);
+    }
+    g.restore();
+  };
   S.stoneTex = (base, seed, o = {}) => S.tex(o.w || 256, o.h || 256, (g, w, h) => {
     const r = S.rng(seed);
     g.fillStyle = typeof base === 'number' ? S.css(base) : base; g.fillRect(0, 0, w, h);
+    S.mottle(g, w, h, r, [[4, 0.26], [11, 0.2], [32, 0.14], [90, 0.1]]);
     const n = o.n || 900;
     for (let i = 0; i < n; i++) {
       g.fillStyle = r() < 0.5 ? `rgba(255,250,235,${0.05 + r() * 0.14})` : `rgba(45,22,8,${0.05 + r() * 0.13})`;
@@ -193,19 +229,43 @@
   };
 
   /* round diorama base with sandstone bands */
-  S.plinth = (parent, R = 5, o = {}) => {
-    const g = new T.Group();
-    const cols = o.cols || [0xD9B377, 0xB5532F, 0xEAD7B0, 0x9C6A45];
-    const hs = o.hs || [0.24, 0.16, 0.1, 0.32];
-    let y = 0;
-    cols.forEach((c, i) => {
-      const h = hs[i];
-      const tex = S.stoneTex(c, 11 + i, { w: 512, h: 64, n: 520, s: 1.6 });
-      S.mesh(new T.CylinderGeometry(R * (1 - i * 0.006), R * (1 - (i + 1) * 0.006), h, 72, 1), S.mat(c, { map: tex }), g, [0, y - h / 2, 0]);
-      y -= h;
+  let ped = null;
+  const pedMats = () => {
+    if (ped) return ped;
+    const stone = S.tex(1024, 1024, (g, w, h) => {
+      const r = S.rng(77);
+      g.fillStyle = '#301934'; g.fillRect(0, 0, w, h);
+      S.mottle(g, w, h, r, [[3, 0.3], [9, 0.2], [28, 0.12], [120, 0.08]]);
+      for (let i = 0; i < 10; i++) {
+        g.strokeStyle = `rgba(214,190,226,${0.03 + r() * 0.07})`; g.lineWidth = 0.6 + r() * 1.2;
+        let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y);
+        for (let k = 0; k < 30; k++) { x += (r() - 0.35) * 46; y += (r() - 0.5) * 46; g.lineTo(x, y); }
+        g.stroke();
+      }
     });
-    const sh = new T.Mesh(new T.CircleGeometry(R * 1.4, 48), new T.MeshBasicMaterial({ map: S.blob(), transparent: true, depthWrite: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.y = y - 0.02; g.add(sh);
+    const side = S.tex(1024, 64, (g, w, h) => {
+      const r = S.rng(78);
+      g.fillStyle = '#26132b'; g.fillRect(0, 0, w, h);
+      S.mottle(g, w, h, r, [[12, 0.25], [60, 0.12]]);
+    });
+    ped = {
+      top: S.mat(0xffffff, { map: stone, roughness: 0.36, metalness: 0.05, envMapIntensity: 1 }),
+      side: S.mat(0xffffff, { map: side, roughness: 0.5, envMapIntensity: 0.9 }),
+      base: S.mat(0x1d0e21, { roughness: 0.6, envMapIntensity: 0.7 }),
+      gold: S.mat(0xC9A24E, { roughness: 0.28, metalness: 0.9, envMapIntensity: 1.3 }),
+    };
+    return ped;
+  };
+  S.plinth = (parent, R = 5) => {
+    const g = new T.Group(), m = pedMats();
+    S.mesh(new T.CylinderGeometry(R, R * 0.985, 0.24, 120, 1), [m.side, m.top, m.base], g, [0, -0.12, 0]);
+    S.mesh(new T.CylinderGeometry(R * 1.05, R * 1.09, 0.3, 120, 1), [m.base, m.base, m.base], g, [0, -0.39, 0]);
+    const rim = S.mesh(new T.TorusGeometry(R, 0.03, 10, 160), m.gold, g, [0, -0.004, 0], { cast: false });
+    rim.rotation.x = Math.PI / 2;
+    const rim2 = S.mesh(new T.TorusGeometry(R * 1.05, 0.022, 8, 160), m.gold, g, [0, -0.24, 0], { cast: false });
+    rim2.rotation.x = Math.PI / 2;
+    const sh = new T.Mesh(new T.CircleGeometry(R * 1.5, 48), new T.MeshBasicMaterial({ map: S.blob(), transparent: true, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2; sh.position.y = -0.56; g.add(sh);
     parent.add(g);
     return g;
   };
@@ -324,7 +384,9 @@
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
+  /* the page scrolls with the wheel; Ctrl + wheel (or a trackpad pinch) zooms the scene */
   canvas.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault(); idle = 0;
     O.gDist = S.clamp(O.gDist * (1 + Math.sign(e.deltaY) * 0.09), O.minDist, O.maxDist);
   }, { passive: false });
